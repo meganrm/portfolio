@@ -14,7 +14,10 @@ pageTemplate: visual
 heroImage: /videos/projects/hbv-animation/hero.mp4
 cardImage: /images/projects/hbv-animation/card.jpg
 processImage: /videos/projects/hbv-animation/cccdna-cycle.mp4
-detailImage: /images/projects/hbv-animation/lifecycle.jpg
+detailImage: /videos/projects/hbv-animation/lookfocuspan.mp4
+fullVideo: /videos/projects/hbv-animation/full.mp4
+fullVideoCaption: The complete animation, with narration (2:56).
+fullVideoPoster: /images/projects/hbv-animation/full-poster.jpg
 lead: |
   About 200–300 million people are chronically infected with Hepatitis B worldwide, and HBV is a leading cause of liver-related death. Current oral therapies suppress new virus production but don't touch the cccDNA reservoir in the nucleus, so infections persist. Assembly Biosciences commissioned this animation to explain the lifecycle to clinicians, investors, and the scientific community — and to make the case for their upstream drug-development strategy.
 body1: |

@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { ArrowLeft, ExternalLink } from 'lucide-react'
 import DraftBadge from '@/components/DraftBadge'
 import GalleryLightbox from '@/components/GalleryLightbox'
+import VideoBlock from '@/components/VideoBlock'
 import { PROJECTS } from '@/lib/content'
 import { withBasePath } from '@/lib/basePath'
 import { paragraphs } from '@/lib/paragraphs'
@@ -117,6 +118,12 @@ function ProjectBody({ project }: { project: Project }) {
       )}
 
       {project.body3 && <div className="detail-closing">{paragraphs(project.body3).map((t, i) => <p key={i}>{t}</p>)}</div>}
+
+      {project.fullVideo && (
+        <div className="detail-closing">
+          <VideoBlock src={project.fullVideo} poster={project.fullVideoPoster} caption={project.fullVideoCaption} />
+        </div>
+      )}
     </>
   )
 }
