@@ -19,6 +19,21 @@ function loadContent<T>(dir: string): T[] {
     .filter((item: any) => item.public !== false || process.env.NODE_ENV === 'development')
 }
 
+// A project's year is a single year or a range ("2015–2016",
+// "2013–present"). Reverse chronological means by when it ended
+// (ongoing first), then by when it started.
+function yearRange(year: string | number): [number, number] {
+  const [startRaw, endRaw = startRaw] = String(year).split(/[–-]/).map((s) => s.trim())
+  const start = parseInt(startRaw) || 0
+  const end = /present/i.test(endRaw) ? Infinity : parseInt(endRaw) || start
+  return [start, end]
+}
+
 export const PROJECTS = loadContent<Project>('content/projects')
+  .sort((a, b) => {
+    const [aStart, aEnd] = yearRange(a.year)
+    const [bStart, bEnd] = yearRange(b.year)
+    return bEnd - aEnd || bStart - aStart || a.title.localeCompare(b.title)
+  })
 export const POSTS    = loadContent<Post>('content/posts')
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())

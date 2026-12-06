@@ -1,13 +1,10 @@
 import { PROJECTS } from '@/lib/content'
 import WorkGrid from './WorkGrid'
 
+// Featured projects lead; each group keeps PROJECTS' reverse-chronological order.
 const SORTED = [
   ...PROJECTS.filter((p) => p.featured),
-  ...PROJECTS.filter((p) => !p.featured).sort((a, b) => {
-    const ay = parseInt(a.year) || 0
-    const by = parseInt(b.year) || 0
-    return by - ay
-  }),
+  ...PROJECTS.filter((p) => !p.featured),
 ]
 
 export default function WorkPage() {
