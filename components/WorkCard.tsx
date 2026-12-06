@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import DraftBadge from './DraftBadge'
 import { withBasePath } from '@/lib/basePath'
+import { generateDots, dotPositionStyle } from '@/lib/seedDots'
 import type { Project } from '@/data/projects'
 
 /* Flat fill shown when a project has no image yet. */
@@ -16,6 +17,7 @@ const TONE_FILL: Record<string, string> = {
 
 export default function WorkCard({ project }: { project: Project }) {
   const src = project.cardImage ?? project.heroImage
+  const dots = generateDots(project.id)
 
   return (
     <Link href={`/work/${project.id}`} className="wcard">
@@ -31,6 +33,14 @@ export default function WorkCard({ project }: { project: Project }) {
           />
         )}
       </div>
+
+      {/* Dots — straddle the image border, animate in on hover */}
+      <div className="wcard-dots" aria-hidden="true">
+        {dots.map((dot, i) => (
+          <div key={i} className="wcard-dot" style={dotPositionStyle(dot)} />
+        ))}
+      </div>
+
       <div className="wcard-body">
         <h3 className="wcard-title">
           {project.title}

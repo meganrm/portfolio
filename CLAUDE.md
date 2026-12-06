@@ -52,7 +52,7 @@ The source of truth is the "Riel-Mehan Studio — Design System" artifact. Keep 
 
 **Voice:** First person, plain, sentence case, no emoji. Metadata is plain text in `--ink-2`, separated by a middle dot (`2025 · React · Mapbox`).
 
-**Leave out:** eyebrow labels above headings, tags/pills on cards, callout boxes and coloured left borders, gradients and grain, decorative cell clusters beyond the logo, hover lifts and sliding rows. Hover changes color only.
+**Leave out:** eyebrow labels above headings, tags/pills on cards, callout boxes and coloured left borders, gradients and grain, decorative cell clusters beyond the logo and the work-card hover dots, hover lifts and sliding rows. Apart from the work-card dots, hover changes color only.
 
 **Image slots:** `<ImagePlaceholder>` are drop-in targets — replace with `<Image>` from `next/image` once real assets exist.
 

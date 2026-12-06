@@ -522,8 +522,28 @@ img { display: block; max-width: 100%; }
 /* =====================================================================
    WORK CARD — image, then title and one metadata line
    ===================================================================== */
-.wcard { display: block; text-decoration: none; color: inherit; }
+.wcard { position: relative; display: block; text-decoration: none; color: inherit; }
 .wcard-img { position: relative; height: 240px; border-radius: var(--radius-md); overflow: hidden; }
+
+/* Cell dots — straddle the image edge and drift in on hover */
+.wcard-dots {
+  position: absolute; top: 0; left: 0; width: 100%; height: 240px;
+  z-index: 2; pointer-events: none; overflow: visible;
+}
+.wcard-dot {
+  position: absolute; border-radius: 50%;
+  opacity: 0; transform: scale(0.3);
+  transition: opacity 0.35s var(--ease-out), transform 0.4s var(--ease-out);
+}
+.wcard:hover .wcard-dot,
+.wcard:focus-visible .wcard-dot {
+  opacity: 1;
+  transform: scale(1) translate(var(--dx, 0px), var(--dy, 0px));
+}
+.wcard-dot:nth-child(2) { transition-delay: 0.05s; }
+.wcard-dot:nth-child(3) { transition-delay: 0.10s; }
+.wcard-dot:nth-child(4) { transition-delay: 0.15s; }
+.wcard-dot:nth-child(5) { transition-delay: 0.08s; }
 .wcard-body { padding-top: 14px; }
 .wcard-title {
   font-family: var(--font-display); font-weight: 600; font-size: 20px;
