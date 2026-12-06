@@ -1,8 +1,6 @@
 import Image from 'next/image'
-import { Mail, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import type { Metadata } from 'next'
-import Eyebrow from '@/components/Eyebrow'
-import Tag from '@/components/Tag'
 import { withBasePath } from '@/lib/basePath'
 
 export const metadata: Metadata = {
@@ -15,11 +13,10 @@ export default function AboutPage() {
       <div className="container">
         <section className="about-hero">
           <div>
-            <Eyebrow dot>About</Eyebrow>
             <p className="about-lead">
               I make invisible things visible — cell biology, political accountability,
               community resources — by building tools that let people{' '}
-              <span className="em">interact with data in a meaningful way</span>.
+              interact with data in a meaningful way.
             </p>
             <div className="about-body">
               <p>
@@ -33,9 +30,9 @@ export default function AboutPage() {
                 every project: with the precision of the lab and the eye of the studio.
               </p>
             </div>
-            <div style={{ display: 'flex', gap: 14, marginTop: 30 }}>
+            <div className="about-actions">
               <a href="mailto:meganrm@gmail.com" className="btn btn-primary">
-                <Mail size={17} /> Get in touch
+                Get in touch
               </a>
               <a
                 href="https://docs.google.com/document/d/14no4Oh8K1VZP2FdYV6TfJYBxwBkEuzRRs_6WDD76vhA/preview"
@@ -43,12 +40,12 @@ export default function AboutPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <ExternalLink size={17} /> View CV
+                View CV <ExternalLink size={16} />
               </a>
             </div>
           </div>
           <div className="about-portrait">
-            <div className="imgph" style={{ height: 420, position: 'relative', borderRadius: 'var(--radius-organic)' }}>
+            <div className="imgph" style={{ height: 420, position: 'relative' }}>
               <Image
                 src={withBasePath('/images/portrait.jpg')}
                 alt="Megan Riel-Mehan"
@@ -62,7 +59,7 @@ export default function AboutPage() {
         {/* CV */}
         <section className="section" style={{ paddingTop: 40 }}>
           <div className="cv">
-            <h6>Experience</h6>
+            <h2>Experience</h2>
             <div>
               <div className="cv-entry">
                 <div>
@@ -96,7 +93,7 @@ export default function AboutPage() {
           </div>
 
           <div className="cv">
-            <h6>Education</h6>
+            <h2>Education</h2>
             <div>
               <div className="cv-entry">
                 <div>
@@ -116,7 +113,7 @@ export default function AboutPage() {
           </div>
 
           <div className="cv">
-            <h6>Awards &amp; fellowships</h6>
+            <h2>Awards &amp; fellowships</h2>
             <div>
               <div className="cv-entry">
                 <div>
@@ -143,7 +140,7 @@ export default function AboutPage() {
           </div>
 
           <div className="cv">
-            <h6>Selected publications</h6>
+            <h2>Selected publications</h2>
             <div>
               <div className="cv-entry">
                 <div>
@@ -167,21 +164,15 @@ export default function AboutPage() {
           </div>
 
           <div className="cv">
-            <h6>Toolkit</h6>
-            <div className="skillset">
-              {['TypeScript', 'React', 'three.js', 'WebGL', 'D3', 'Python', 'Mapbox', 'R', 'Cinema 4D', 'UCSF Chimera', 'Oil paint', 'Illustration'].map((s) => (
-                <Tag key={s}>{s}</Tag>
-              ))}
-            </div>
+            <h2>Toolkit</h2>
+            <p className="cv-text">
+              TypeScript, React, three.js, WebGL, D3, Python, Mapbox, R, Cinema 4D, UCSF Chimera. Oil paint and illustration.
+            </p>
           </div>
 
           <div className="cv">
-            <h6>Focus areas</h6>
-            <div className="skillset">
-              {['Scientific Visualization', 'Research', 'Civic Tech', 'Fine Art'].map((label) => (
-                <Tag key={label}>{label}</Tag>
-              ))}
-            </div>
+            <h2>Focus areas</h2>
+            <p className="cv-text">Scientific visualization, research, civic tech, and fine art.</p>
           </div>
         </section>
       </div>

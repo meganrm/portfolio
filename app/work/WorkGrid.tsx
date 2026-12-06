@@ -1,17 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import Eyebrow from '@/components/Eyebrow'
 import WorkCard from '@/components/WorkCard'
 import type { Project } from '@/data/projects'
 
-const FILTERS = [
-  { label: 'All',        cls: '' },
-  { label: 'Sci-Vis',    cls: 'filter-pill-sci' },
-  { label: 'Research',   cls: 'filter-pill-research' },
-  { label: 'Civic Tech', cls: 'filter-pill-civic' },
-  { label: 'Fine Art',   cls: 'filter-pill-art' },
-]
+const FILTERS = ['All', 'Sci-Vis', 'Research', 'Civic Tech', 'Fine Art']
 
 export default function WorkGrid({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState('All')
@@ -24,17 +17,17 @@ export default function WorkGrid({ projects }: { projects: Project[] }) {
     <main>
       <div className="container">
         <header className="writing-head">
-          <Eyebrow dot>Portfolio</Eyebrow>
-          <h1 className="detail-title" style={{ fontSize: 'clamp(38px,5vw,60px)' }}>
-            All work
+          <h1 className="detail-title">
+            Work
           </h1>
         </header>
 
         <div className="filter-bar">
-          {FILTERS.map(({ label, cls }) => (
+          {FILTERS.map((label) => (
             <button
               key={label}
-              className={`filter-pill${cls ? ` ${cls}` : ''}${active === label ? ' active' : ''}`}
+              className={`filter-pill${active === label ? ' active' : ''}`}
+              aria-pressed={active === label}
               onClick={() => setActive(label)}
             >
               {label}

@@ -26,7 +26,7 @@ export default function Nav() {
     <nav className={`nav${scrolled ? ' scrolled' : ''}`}>
       <div className="container nav-inner">
         <Link href="/" className="brand">
-          <Mark size={32} />
+          <Mark size={28} />
           <span className="brand-name">Megan Riel-Mehan</span>
         </Link>
         <div className="nav-links">
@@ -40,11 +40,6 @@ export default function Nav() {
             </Link>
           ))}
         </div>
-        {pathname !== '/about' && (
-          <div className="nav-actions">
-            <Link href="/about" className="btn btn-ghost">Say hello</Link>
-          </div>
-        )}
       </div>
     </nav>
   )
