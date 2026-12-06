@@ -18,7 +18,7 @@ Next.js 14 App Router, TypeScript, plain CSS (no CSS modules, no Tailwind).
 app/
   globals.css              # ALL styles — design tokens + component classes
   layout.tsx               # root layout: Nav + Footer wrap every page
-  page.tsx                 # home: hero, work grid, "currently" strip
+  page.tsx                 # home: hero, work grid, Currently/Also/Background row
   work/[slug]/page.tsx     # project detail (4 projects, statically generated)
   writing/page.tsx         # writing index
   writing/[slug]/page.tsx  # individual post (4 posts, statically generated)
@@ -26,12 +26,10 @@ app/
 
 components/
   Nav.tsx                  # "use client" — scroll state + usePathname active links
-  Footer.tsx               # static
+  Footer.tsx               # static — teal "Say hello." block
   Mark.tsx                 # brand SVG (cell-cluster monogram)
-  Molecule.tsx             # hero accent SVG
-  Tag.tsx                  # colored pill label (teal/mustard/clay/sage)
-  Eyebrow.tsx              # mono uppercase label with optional dot
-  ImagePlaceholder.tsx     # branded color-field with gradient + grain
+  WorkCard.tsx             # image, title, one metadata line
+  ImagePlaceholder.tsx     # one flat brand color until a real image exists
   ScrollToWorkButton.tsx   # "use client" — smooth-scrolls to #work
 
 data/
@@ -40,18 +38,21 @@ data/
 
 public/
   mark.svg                 # cell-cluster brand mark (also inline in Mark.tsx)
-  grain.svg                # procedural noise overlay
 ```
 
 ## Design system
 
 All design tokens live in `app/globals.css` as CSS custom properties. Always reference semantic tokens (`--fg`, `--surface`, `--primary`) rather than raw scale values (`--mustard-400`).
 
-**Colors:** Mustard `#E6A317` (primary), Teal `#138A86` (secondary), Terracotta `#CB5A33`, Sage `#869A63` on warm cream `#F6EFE1` / ink `#211E1A`. Mustard is light — always pair with ink text, never white.
+The source of truth is the "Riel-Mehan Studio — Design System" artifact. Keep pages quiet so the work carries them.
 
-**Fonts:** Bricolage Grotesque (display headlines), Instrument Serif (editorial italic accents), Hanken Grotesk (body), JetBrains Mono (eyebrow labels, metadata, tags). Loaded from Google Fonts via `@import` at the top of `globals.css`.
+**Colors:** Mustard and teal are the only interface colors, on warm cream `#F6EFE1` with ink `#211E1A` text. Mustard-400 for the primary button and active nav underline (ink text on it, never white). Teal-500 for links and focus; teal-600 for the footer block with a mustard-300 headline. Terracotta and sage are for illustration only. At most one color block per section.
 
-**Voice:** First person, sentence case, no emoji. Mono metadata labels use uppercase + tracking (e.g. `RESEARCH · 2024`).
+**Fonts:** Bricolage Grotesque 600 for headings, Hanken Grotesk for everything else. JetBrains Mono for code only. No italics or serif accents. Loaded from Google Fonts via `@import` at the top of `globals.css`.
+
+**Voice:** First person, plain, sentence case, no emoji. Metadata is plain text in `--ink-2`, separated by a middle dot (`2025 · React · Mapbox`).
+
+**Leave out:** eyebrow labels above headings, tags/pills on cards, callout boxes and coloured left borders, gradients and grain, decorative cell clusters beyond the logo and the work-card hover dots, hover lifts and sliding rows. Apart from the work-card dots, hover changes color only.
 
 **Image slots:** `<ImagePlaceholder>` are drop-in targets — replace with `<Image>` from `next/image` once real assets exist.
 

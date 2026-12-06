@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import Tag from "@/components/Tag";
 import DraftBadge from "@/components/DraftBadge";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 import { POSTS } from "@/lib/content";
@@ -28,7 +27,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
     const post = POSTS.find((p) => p.id === params.slug);
     if (!post) notFound();
 
-    const imgTone = post.tag.label === "Fine Art" ? "clay" : "teal";
+    const imgTone = post.tag.label === "Fine Art" ? "mustard" : "teal";
 
     return (
         <main>
@@ -44,24 +43,12 @@ export default function PostPage({ params }: { params: { slug: string } }) {
                             alignItems: "center",
                         }}
                     >
-                        <Tag>{post.tag.label}</Tag>
                         <span className="meta">
-                            {post.date} · {post.read}
+                            {post.date} · {post.read} · {post.tag.label}
                         </span>
                         {post.public === false && <DraftBadge />}
                     </div>
                     <h1 className="article-title">{post.title}</h1>
-                    <div className="article-byline">
-                        <div className="avatar">MR</div>
-                        <div>
-                            <div style={{ fontWeight: 600, fontSize: 15 }}>
-                                Megan Riel-Mehan
-                            </div>
-                            <div className="meta" style={{ fontSize: 12 }}>
-                                Scientific Visualization
-                            </div>
-                        </div>
-                    </div>
                 </header>
             </div>
 
@@ -87,7 +74,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
 
             <div className="container">
                 <div className="article-body prose-col">
-                    <p style={{ fontSize: 21, color: "var(--ink-2)" }}>
+                    <p className="lead">
                         {post.lead}
                     </p>
                     {paragraphs(post.body1).map((t, i) => <p key={`b1-${i}`}>{t}</p>)}

@@ -49,7 +49,7 @@ export function generateDots(id: string): DotConfig[] {
 
   return Array.from({ length: count }, () => ({
     size:   8 + Math.floor(next() * 45),                          // 8–52
-    edge:   EDGES[Math.floor(next() * 4)] as Edge,
+    edge:   EDGES[Math.floor(next() * EDGES.length)] as Edge,
     offset: 10 + Math.floor(next() * 76),                         // 10–85
     color:  DOT_COLORS[Math.floor(next() * DOT_COLORS.length)],
     dx:     Math.round((next() - 0.5) * 28),                      // -14 to +14
@@ -59,7 +59,7 @@ export function generateDots(id: string): DotConfig[] {
 
 /**
  * Convert a DotConfig to inline CSS properties for positioning.
- * The .dots container is top:0 left:0 with width:100% height:220px,
+ * The .wcard-dots container is top:0 left:0 with width:100% and the image's height,
  * overflow:visible. Dots are positioned with their center on the edge.
  */
 export function dotPositionStyle(dot: DotConfig): CSSProperties {

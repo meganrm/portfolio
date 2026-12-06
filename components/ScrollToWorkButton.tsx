@@ -1,7 +1,5 @@
 'use client'
 
-import { ArrowRight } from 'lucide-react'
-
 export default function ScrollToWorkButton() {
   const handleClick = () => {
     const el = document.getElementById('work')
@@ -13,7 +11,7 @@ export default function ScrollToWorkButton() {
 
   return (
     <button className="btn btn-primary" onClick={handleClick}>
-      See selected work <ArrowRight size={17} />
+      See the work
     </button>
   )
 }

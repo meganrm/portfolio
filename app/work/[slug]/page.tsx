@@ -1,8 +1,7 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
-import Eyebrow from '@/components/Eyebrow'
+import { ArrowLeft, ExternalLink } from 'lucide-react'
 import DraftBadge from '@/components/DraftBadge'
 import GalleryLightbox from '@/components/GalleryLightbox'
 import { PROJECTS } from '@/lib/content'
@@ -181,10 +180,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       <main>
         <div className="container">
           <Link href="/work" className="back">
-            <ArrowLeft size={16} /> Back to work
+            <ArrowLeft size={16} /> Work
           </Link>
           <header className="detail-head">
-            <Eyebrow dot>{project.tags.map((t) => t.label).join(' · ')}</Eyebrow>
             {project.public === false && <DraftBadge />}
             <h1 className="detail-title">{project.title}</h1>
             <MetaRow project={project} />
@@ -194,11 +192,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           </div>
           <GalleryLightbox items={project.gallery} />
           <Link href={`/work/${next.id}`} className="next-project">
-            <div>
-              <Eyebrow>Next project</Eyebrow>
-              <div className="np-title">{next.title}</div>
-            </div>
-            <ArrowRight size={24} />
+            <span className="np-label">Next</span>
+            <span className="np-title">{next.title}</span>
           </Link>
         </div>
       </main>
@@ -231,11 +226,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
         <div className="container">
           <Link href="/work" className="back">
-            <ArrowLeft size={16} /> Back to work
+            <ArrowLeft size={16} /> Work
           </Link>
           <div className="detail-intro">
             <header>
-              <Eyebrow dot>{project.tags.map((t) => t.label).join(' · ')}</Eyebrow>
               {project.public === false && <DraftBadge />}
               <h1 className="detail-title">{project.title}</h1>
               <MetaRow project={project} />
@@ -251,11 +245,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           {project.sections?.length ? <ProjectSections project={project} /> : <ProjectBody project={project} />}
 
           <Link href={`/work/${next.id}`} className="next-project">
-            <div>
-              <Eyebrow>Next project</Eyebrow>
-              <div className="np-title">{next.title}</div>
-            </div>
-            <ArrowRight size={24} />
+            <span className="np-label">Next</span>
+            <span className="np-title">{next.title}</span>
           </Link>
         </div>
       </main>
@@ -267,7 +258,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     <main>
       <div className="container">
         <Link href="/work" className="back">
-          <ArrowLeft size={16} /> Back to work
+          <ArrowLeft size={16} /> Work
         </Link>
       </div>
 
@@ -294,7 +285,6 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
       <div className="container">
         <header className="detail-head">
-          <Eyebrow dot>{project.tags.map((t) => t.label).join(' · ')}</Eyebrow>
           {project.public === false && <DraftBadge />}
           <h1 className="detail-title">{project.title}</h1>
           <MetaRow project={project} />
@@ -304,11 +294,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <ProjectBody project={project} />
 
         <Link href={`/work/${next.id}`} className="next-project">
-          <div>
-            <Eyebrow>Next project</Eyebrow>
-            <div className="np-title">{next.title}</div>
-          </div>
-          <ArrowRight size={24} />
+          <span className="np-label">Next</span>
+            <span className="np-title">{next.title}</span>
         </Link>
       </div>
     </main>
