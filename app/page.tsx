@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import WorkCard from '@/components/WorkCard'
-import ScrollToWorkButton from '@/components/ScrollToWorkButton'
 import { PROJECTS } from '@/lib/content'
 
 export default function Home() {
@@ -16,7 +15,7 @@ export default function Home() {
             to political accountability to community resources.
           </p>
           <div className="hero-cta">
-            <ScrollToWorkButton />
+            <Link href="/work" className="btn btn-primary">See the work</Link>
             <Link href="/notebook" className="link-arrow">Notebook →</Link>
           </div>
         </div>

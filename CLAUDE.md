@@ -30,7 +30,6 @@ components/
   Mark.tsx                 # brand SVG (cell-cluster monogram)
   WorkCard.tsx             # image, title, one metadata line
   ImagePlaceholder.tsx     # one flat brand color until a real image exists
-  ScrollToWorkButton.tsx   # "use client" — smooth-scrolls to #work
 
 data/
   projects.ts              # PROJECTS array — 4 projects with all body copy
