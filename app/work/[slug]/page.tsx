@@ -117,7 +117,16 @@ function ProjectBody({ project }: { project: Project }) {
         <div className="detail-closing">{paragraphs(project.body2).map((t, i) => <p key={i}>{t}</p>)}</div>
       )}
 
-      {project.body3 && <div className="detail-closing">{paragraphs(project.body3).map((t, i) => <p key={i}>{t}</p>)}</div>}
+      {project.body3 && (
+        project.closingImage ? (
+          <div className="detail-section">
+            <div className="detail-section-text">{paragraphs(project.body3).map((t, i) => <p key={i}>{t}</p>)}</div>
+            <div><BodyImage src={project.closingImage} alt={`${project.title} — full lifecycle diagram`} /></div>
+          </div>
+        ) : (
+          <div className="detail-closing">{paragraphs(project.body3).map((t, i) => <p key={i}>{t}</p>)}</div>
+        )
+      )}
 
       {project.fullVideo && (
         <div className="detail-closing">

@@ -42,6 +42,7 @@ export interface Project {
     screenshotImage?: string; // Template 1 right column; falls back to heroImage
     processImage?: string;
     detailImage?: string;
+    closingImage?: string;
     fullVideo?: string; // full-length video, click-to-play (not autoplay), with a "view larger" option
     fullVideoCaption?: string;
     fullVideoPoster?: string; // thumbnail shown before the full video is played
