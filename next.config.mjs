@@ -1,3 +1,5 @@
+import { PHASE_DEVELOPMENT_SERVER } from 'next/constants.js'
+
 // GitHub Actions sets GITHUB_ACTIONS=true for every workflow run — use that
 // (rather than NODE_ENV, which is also "production" for local `npm run
 // build`) to detect "this build is being published to GitHub Pages" and
@@ -7,8 +9,13 @@ const isGithubActions = process.env.GITHUB_ACTIONS === 'true'
 const repo = process.env.GITHUB_REPOSITORY?.split('/')[1] ?? 'portfolio'
 const basePath = isGithubActions ? `/${repo}` : ''
 
-/** @type {import('next').NextConfig} */
-const config = {
+/** @type {(phase: string) => import('next').NextConfig} */
+const config = (phase) => ({
+  // `next dev` and `next build` both write to .next by default, so running a
+  // build while the dev server is up swaps the dev server's compiled CSS/JS
+  // out from under it: the stylesheet 404s and pages render unstyled (fill
+  // images blow up to full-window). Give dev its own folder.
+  distDir: phase === PHASE_DEVELOPMENT_SERVER ? '.next-dev' : '.next',
   output: 'export',
   basePath,
   assetPrefix: basePath,
@@ -27,5 +34,5 @@ const config = {
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
   },
-}
+})
 export default config
